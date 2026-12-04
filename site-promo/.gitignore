@@ -1,0 +1,5 @@
+node_modules/
+build/
+out/
+.browser
+public/sfx/bed.wav
