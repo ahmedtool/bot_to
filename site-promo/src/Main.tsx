@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile } from "remotion";
-import "./components/fonts";
+import { FontLoader } from "./components/fonts";
 import { Wipe } from "./components/Wipe";
 import { Intro } from "./scenes/Intro";
 import { Manifesto } from "./scenes/Manifesto";
@@ -31,6 +31,7 @@ export const Main: React.FC = () => {
   const numbersAt = starts[4], projectAt = starts[3], outroAt = starts[5];
   return (
     <AbsoluteFill style={{ background: theme.colors.bg }}>
+      <FontLoader />
       {SCENES.map(({ C, dur }, i) => (
         <Sequence key={i} from={starts[i]} durationInFrames={dur}><C dur={dur} /></Sequence>
       ))}
