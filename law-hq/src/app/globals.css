@@ -1,0 +1,190 @@
+
+@import '@abdulrysr/saudi-riyal-new-symbol-font/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* نفس هوية الصفحة الرئيسية: أبيض وأسود، خطوط رفيعة، لون واحد للنجاح */
+    --background: 0 0% 100%;          /* #ffffff */
+    --foreground: 0 0% 6.7%;          /* #111111 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6.7%;
+    --primary: 0 0% 6.7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 60 9% 96%;           /* #f5f5f3 */
+    --secondary-foreground: 0 0% 6.7%;
+    --muted: 60 9% 96%;
+    --muted-foreground: 0 0% 46%;     /* #767676 */
+    --accent: 60 9% 96%;              /* خلفية التمرير والتحديد */
+    --accent-foreground: 0 0% 6.7%;
+    --destructive: 8 78% 58%;         /* #e8553e */
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 4% 90%;              /* #e7e7e5 */
+    --input: 60 4% 90%;
+    --ring: 0 0% 6.7%;
+    --chart-1: 0 0% 6.7%;
+    --chart-2: 154 59% 30%;           /* #1f7a55 */
+    --chart-3: 8 78% 58%;
+    --chart-4: 229 66% 51%;           /* #2e4fd6 */
+    --chart-5: 43 76% 48%;            /* #d9a21b */
+    --radius: 0.375rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 6.7%;
+    --sidebar-primary: 0 0% 6.7%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 60 9% 96%;
+    --sidebar-accent-foreground: 0 0% 6.7%;
+    --sidebar-border: 60 4% 90%;
+    --sidebar-ring: 0 0% 6.7%;
+  }
+
+  .dark {
+    --background: 0 0% 5.9%;          /* #0f0f0f */
+    --foreground: 60 5% 95%;          /* #f2f2f0 */
+    --card: 0 0% 7.8%;                /* #141414 */
+    --card-foreground: 60 5% 95%;
+    --popover: 0 0% 7.8%;
+    --popover-foreground: 60 5% 95%;
+    --primary: 60 5% 95%;
+    --primary-foreground: 0 0% 5.9%;
+    --secondary: 0 0% 10.2%;          /* #1a1a1a */
+    --secondary-foreground: 60 5% 95%;
+    --muted: 0 0% 10.2%;
+    --muted-foreground: 60 2% 54%;    /* #8c8c88 */
+    --accent: 0 0% 10.2%;
+    --accent-foreground: 60 5% 95%;
+    --destructive: 8 78% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 2% 16%;              /* #2a2a28 */
+    --input: 60 2% 16%;
+    --ring: 60 5% 95%;
+    --chart-1: 60 5% 95%;
+    --chart-2: 155 53% 54%;           /* #4cc793 */
+    --chart-3: 8 78% 58%;
+    --chart-4: 229 66% 60%;
+    --chart-5: 43 76% 52%;
+    --sidebar-background: 0 0% 5.9%;
+    --sidebar-foreground: 60 5% 95%;
+    --sidebar-primary: 60 5% 95%;
+    --sidebar-primary-foreground: 0 0% 5.9%;
+    --sidebar-accent: 0 0% 10.2%;
+    --sidebar-accent-foreground: 60 5% 95%;
+    --sidebar-border: 60 2% 16%;
+    --sidebar-ring: 60 5% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground;
+    overscroll-behavior-x: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { letter-spacing: -0.01em; }
+  /* الإيميلات والروابط والأرقام تنكتب من اليسار، بس تبقى محاذاة لليمين مثل باقي الحقول */
+  input[type="email"], input[type="url"], input[type="tel"], input[type="number"],
+  input[type="date"], input[type="datetime-local"], input[type="time"] {
+    direction: ltr;
+    text-align: right;
+  }
+  ::selection { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+  .saudi-riyal {
+    font-family: 'SaudiRiyalSymbol', sans-serif;
+  }
+  @screen sm {
+    html {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 639px) {
+    html {
+      font-size: 14px;
+    }
+  }
+}
+
+/* ============================================
+   حركة الهوية في كل الصفحات
+   ============================================ */
+@layer utilities {
+  /* دخول الصفحة: تطلع من تحت بنعومة */
+  .page-enter { animation: page-enter .7s cubic-bezier(.2, .7, .2, 1) both; }
+  /* خط العنوان ينرسم من اليمين */
+  .rule-draw { position: relative; }
+  .rule-draw::after {
+    content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px;
+    background: hsl(var(--foreground)); transform-origin: right;
+    animation: rule-draw 1.1s cubic-bezier(.2, .7, .2, 1) .15s both;
+  }
+}
+@keyframes page-enter { from { opacity: 0; transform: translateY(24px); } }
+@keyframes rule-draw { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: fade-only .5s ease both; }
+  .rule-draw::after { animation: none; }
+}
+@keyframes fade-only { from { opacity: 0; } }
+
+/* Phone / installed-app polish */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { touch-action: manipulation; }
+@media (display-mode: standalone) {
+  /* Feels like an app: no text-selection callouts on navigation, no side bounce. */
+  .tab-bar, .tab-bar * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  body { overscroll-behavior-x: none; }
+}
+
+/* Contracts: printing / "Save as PDF" shows only the contract sheet */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; }
+  .no-print, .tab-bar, [data-radix-toast-viewport] { display: none !important; }
+  .page-enter { animation: none !important; transform: none !important; }
+  .contract-page { padding: 0 !important; }
+  .contract-main { display: block !important; }
+  .contract-sheet { max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .contract-sheet h2, .contract-sheet table, .contract-sheet tr { break-inside: avoid; }
+  .contract-sheet h2 { break-after: avoid; }
+  .contract-sheet .sign-block { break-inside: avoid; }
+}
+
+/* Installed desktop app with "window controls overlay": our own title bar next to
+   the system buttons; it's draggable like a normal window title. */
+.wco-bar { display: none; }
+html.app-titlebar .wco-bar {
+  display: flex; align-items: center; gap: 6px;
+  position: fixed; z-index: 60; top: env(titlebar-area-y, 0);
+  left: env(titlebar-area-x, 0); width: env(titlebar-area-width, calc(100% - 140px)); height: env(titlebar-area-height, 33px);
+  padding-inline: 12px; font-size: 12px;
+  background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border));
+  -webkit-app-region: drag; app-region: drag; user-select: none;
+}
+html.app-titlebar .wco-nodrag, html.app-titlebar .wco-nodrag * { -webkit-app-region: no-drag; app-region: no-drag; }
+html.app-titlebar { --tb: env(titlebar-area-height, 33px); }
+html.app-titlebar body { padding-top: var(--tb); }
+html.app-titlebar :is(.min-h-screen, .min-h-svh, .min-h-dvh) { min-height: calc(100dvh - var(--tb)); }
+html.app-titlebar :is(.h-screen, .h-svh, .h-dvh) { height: calc(100dvh - var(--tb)); }
+@media print { .wco-bar { display: none !important; } }
+
+/* Desktop app feel (Windows app and installed window): slim scrollbars like
+   native apps, no rubber-band scrolling, no text selection or image dragging
+   on buttons, menus and icons. Text in content and fields stays selectable. */
+html.app-titlebar { overscroll-behavior: none; scrollbar-width: thin; scrollbar-color: hsl(var(--foreground) / 0.25) transparent; }
+html.app-titlebar ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.app-titlebar ::-webkit-scrollbar-track { background: transparent; }
+html.app-titlebar ::-webkit-scrollbar-thumb { background: hsl(var(--foreground) / 0.18); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+html.app-titlebar ::-webkit-scrollbar-thumb:hover { background: hsl(var(--foreground) / 0.35); border: 2px solid transparent; background-clip: padding-box; }
+html.app-titlebar ::-webkit-scrollbar-corner { background: transparent; }
+html.app-titlebar :is(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], nav, label, .tab-bar) { -webkit-user-select: none; user-select: none; }
+html.app-titlebar :is(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"]) { cursor: default; }
+html.app-titlebar img, html.app-titlebar svg { -webkit-user-drag: none; }
+html.app-titlebar .page-enter { animation: fade-only .2s ease both; }
