@@ -37,20 +37,20 @@
       "url": "/dashboard"
     },
     {
-      "name": "المهام",
-      "url": "/tasks"
+      "name": "الجلسات",
+      "url": "/hearings"
     },
     {
-      "name": "المشاريع",
-      "url": "/projects"
+      "name": "القضايا",
+      "url": "/cases"
+    },
+    {
+      "name": "الموكّلين",
+      "url": "/clients"
     },
     {
       "name": "الفواتير",
       "url": "/finance/invoices"
-    },
-    {
-      "name": "العملاء",
-      "url": "/clients"
     }
   ],
   "display_override": [
@@ -59,7 +59,6 @@
   ],
   "categories": [
     "business",
-    "productivity",
-    "finance"
+    "productivity"
   ]
 }
